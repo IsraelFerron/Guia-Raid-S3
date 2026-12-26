@@ -31,6 +31,7 @@ button{background:var(--acc);border-color:var(--acc);color:var(--card);cursor:po
 </head>
 <body>
 <main>
+<p><strong>Hermandad Legado de la Luz</strong></p>
 <h1 id="titulo"></h1>
 <p class="soft" id="subtitulo"></p>
 <p><a href="https://www.youtube.com/watch?v=mr7nIDQzak4&amp;list=PLEBRwnv3RaPA" target="_blank" rel="noopener">▶ Vídeo de referencia (YouTube)</a></p>
@@ -77,6 +78,7 @@ const RAID = {
 // Azhemoth: guía propia (sustituye al resumen provisional)
 RAID.jefes[0] = {
   nombre: "1. Azhemoth (Normal)",
+  enlace: "https://raidplan.io/plan/vtsa9jgpwekjxgva",
   resumen: "Dos fases que se repiten: fase 1, fase 2 y vuelta a la fase 1.",
   secciones: [
     ["⚠ Regla Clave", ["Los cristales NO pueden chocar entre sí, ni en movimiento ni ya pegados a la pared. Si chocan, DoT a toda la raid."]],
@@ -126,6 +128,7 @@ RAID.jefes[0] = {
 };
 RAID.jefes[1] = {
   nombre: "2. Keth'rezar (Normal)",
+  enlace: "https://raidplan.io/plan/2vq7xsezs3tfvak5",
   resumen: "BL de pull. La raid se divide en 2 grupos equilibrados. Al agrear se cierra la zona: si sales, el daño es enorme.",
   secciones: [
     ["⚠ Regla Clave", ["Los orbes NO pueden llegar al jefe: hay que comérselos."]],
@@ -174,7 +177,7 @@ const el = (tag, texto, padre) => {
   padre.appendChild(e);
   return e;
 };
-document.title = "Guía: " + RAID.titulo;
+document.title = "Legado de la Luz · " + RAID.titulo;
 $("titulo").textContent = RAID.titulo;
 $("subtitulo").textContent = RAID.subtitulo;
 RAID.requisitos.forEach(r => el("li", r, $("requisitos")));
@@ -182,6 +185,12 @@ RAID.jefes.forEach(j => {
   const d = el("details", "", $("jefes"));
   el("summary", j.nombre, d);
   el("p", j.resumen, d);
+  if (j.enlace) {
+    const l = el("a", "🗺️ Ver las posiciones en imagen (Raidplan)", el("p", "", d));
+    l.href = j.enlace;
+    l.target = "_blank";
+    l.rel = "noopener";
+  }
   (j.secciones || [["Tanques",j.tanques],["Sanadores",j.sanadores],["DPS",j.dps],["Mecánicas clave",j.mecanicas]]).forEach(([t, lista]) => {
     el("h3", t, d);
     if (!lista.length) { d.lastChild.className = "fase"; return; }
